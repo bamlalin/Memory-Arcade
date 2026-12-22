@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>กล่องความทรงจำ — Memory Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-wrap" onclick="showView('home')">
+        <div class="brand-badge">🎀</div>
+        <div>
+          <div class="brand-title">กล่องความทรงจำ</div>
+          <div class="brand-sub">Memory Arcade</div>
+        </div>
+      </div>
+      <button class="sound-btn" id="sound-toggle" onclick="toggleSound()" title="เปิด/ปิดเสียง">🔊</button>
+    </header>
+
+    <div class="nav-row" id="subnav" style="display:none;">
+      <button class="pill-btn" onclick="showView('home')">← กลับหน้าแรก</button>
+      <span class="nav-caption" id="subnav-caption">✨ สร้างลิงก์ส่งต่อ</span>
+    </div>
+
+    <section id="view-home" class="view active">
+      <div class="center-head">
+        <div class="chip">✨ ส่งความรู้สึกน่ารักๆ ผ่านลิงก์เดียว</div>
+        <h1 class="hero-title">กล่องความทรงจำ</h1>
+        <p class="hero-desc">เลือกเครื่องเล่นที่คุณชอบ ใส่ข้อความ หรือคูปองตามใจ แล้วส่งเป็นลิงก์เซอร์ไพรส์ให้แฟนหรือเพื่อนเปิดลุ้นได้เลย</p>
+      </div>
+
+      <div class="mode-card">
+        <div class="mode-top">
+          <span class="mode-badge">1–3 ชิ้น • ตู้คีบสุดน่ารัก</span>
+          <span>🕹️</span>
+        </div>
+        <div class="mode-preview-box">
+          <span class="big-emoji">🧸</span>
+          <small style="color:var(--muted);">เลื่อนซ้าย-ขวา แล้วกดคีบ!</small>
+        </div>
+        <div class="mode-title">ตู้คีบความทรงจำ</div>
+        <p class="mode-desc">เหมาะสำหรับส่งเซอร์ไพรส์หรือของขวัญชิ้นพิเศษ ให้คนรับเลื่อนหัวคีบลงไปคีบตุ๊กตาเปิดอ่านข้อความลับ</p>
+        <button class="arcade-btn pink" onclick="openCreate('claw')">✨ สร้างลิงก์ส่งต่อ</button>
+        <button class="arcade-btn ghost" onclick="startMachine(PRESETS.claw)">ลองเล่นตัวอย่าง →</button>
+      </div>
+
+      <div class="mode-card">
+        <div class="mode-top">
+          <span class="mode-badge matcha">3–5 แคปซูล • สะสมคอลเลกชัน</span>
+          <span>🫧</span>
+        </div>
+        <div class="mode-preview-box">
+          <div class="mini-caps">
+            <div class="mini-cap" style="background:var(--pink);">💖</div>
+            <div class="mini-cap" style="background:var(--butter);">🎟️</div>
+            <div class="mini-cap" style="background:var(--matcha);">🍵</div>
+          </div>
+          <small style="color:var(--muted);">หยอดเหรียญหมุนสุ่มโมเมนต์</small>
+        </div>
+        <div class="mode-title">ตู้กาชาปองโมเมนต์</div>
+        <p class="mode-desc">เหมาะสำหรับส่งคูปองตามใจ คำชม หรือกำลังใจหลายๆ ใบ ให้คนรับค่อยๆ หมุนสุ่มและเก็บสะสมในคอลเลกชัน</p>
+        <button class="arcade-btn matcha" onclick="openCreate('gashapon')">✨ สร้างลิงก์ส่งต่อ</button>
+        <button class="arcade-btn ghost" onclick="startMachine(PRESETS.gashapon)">ลองเล่นตัวอย่าง →</button>
+      </div>
+    </section>
+
+    <section id="view-claw" class="view">
+      <div class="center-head">
+        <div class="chip">✨ มีคนส่งตู้คีบมาให้คุณ</div>
+        <h2 class="hero-title" id="claw-heading" style="font-size:1.75rem;">ตู้คีบความทรงจำ</h2>
+      </div>
+      <div class="signboard">MEMORY CLAW</div>
+      <div class="awning"></div>
+      <div class="claw-frame">
+        <div class="claw-window" id="claw-window">
+          <div class="rail"></div>
+          <div class="claw-carriage" id="claw-carriage">
+            <div class="carriage-box"></div>
+            <div class="rope" id="claw-rope"></div>
+            <div class="claw-prong">
+              <svg class="claw-svg" viewBox="0 0 120 62" aria-hidden="true">
+                <path class="claw-arm-left" d="M60 14 C44 13, 25 22, 16 39 C30 39, 44 31, 56 19 Z" fill="#FAF7F5" stroke="#7C645C" stroke-width="3.2" stroke-linejoin="round" />
+                <path class="claw-arm-right" d="M60 14 C76 13, 95 22, 104 39 C90 39, 76 31, 64 19 Z" fill="#FAF7F5" stroke="#7C645C" stroke-width="3.2" stroke-linejoin="round" />
+                <circle cx="60" cy="14" r="6.2" fill="#F7E3A1" stroke="#7C645C" stroke-width="2.8" />
+              </svg>
+            </div>
+          </div>
+          <div class="claw-bg-balls" id="claw-bg-balls" aria-hidden="true"></div>
+          <div id="claw-tokens"></div>
+        </div>
+        <div class="claw-panel">
+          <div class="dpad">
+            <button class="dpad-btn" id="btn-left" aria-label="ซ้าย">◀</button>
+            <button class="dpad-btn" id="btn-right" aria-label="ขวา">▶</button>
+          </div>
+          <button class="drop-btn" id="btn-drop" onclick="dropClaw()">กดคีบ!</button>
+        </div>
+        <div class="claw-prize-stage" id="claw-prize-stage" aria-live="polite">
+          <span class="claw-stage-empty">ช่องรับของขวัญ</span>
+        </div>
+        <div class="claw-footer">
+          <div class="prize-out">PRIZE OUT</div>
+          <div class="left-pill" id="claw-left">เหลือ 3 ชิ้น</div>
+        </div>
+      </div>
+      <div class="status-note" id="claw-status">เลื่อนหัวคีบให้ตรงกับแคปซูล แล้วกด “กดคีบ!” นะ</div>
+      <div id="claw-refill" style="display:none; margin-top:12px;">
+        <button class="arcade-btn ghost" onclick="resetCurrentMachine()">↻ เติมของขวัญเล่นอีกรอบ</button>
+      </div>
+      <div class="collection-card">
+        <div class="collection-head">
+          <span>🧺 คอลเลกชันที่เปิดแล้ว</span>
+          <span class="collection-count" id="claw-count">0/3</span>
+        </div>
+        <div class="slots" id="claw-slots"></div>
+        <div class="collection-hint">แตะชิ้นที่เปิดแล้วเพื่อกลับมาอ่านข้อความหรือดูคูปองได้</div>
+      </div>
+    </section>
+
+    <section id="view-gashapon" class="view">
+      <div class="center-head">
+        <div class="chip">✨ มีคนส่งตู้กาชาปองมาให้คุณ</div>
+        <h2 class="hero-title" id="gacha-heading" style="font-size:1.75rem;">ตู้กาชาปองโมเมนต์</h2>
+      </div>
+      <div class="gacha-wrap">
+        <div class="gacha-cap-top"></div>
+        <div class="gacha-globe" id="gacha-globe"></div>
+        <div class="gacha-collar">MEMORY CAPSULE</div>
+        <div class="gacha-deck">
+          <div class="gacha-controls-row">
+            <div class="coin-slot"></div>
+            <div class="knob-ring" id="gacha-knob" onclick="spinGacha()" title="หมุนสุ่ม">
+              <div class="knob-bar"></div>
+            </div>
+          </div>
+          <div class="chute" id="gacha-chute">ช่องรับแคปซูล</div>
+        </div>
+        <button class="arcade-btn amber" style="margin-top:16px;" onclick="spinGacha()">🪙 หยอดเหรียญ & หมุน</button>
+        <div class="status-note" id="gacha-status" style="margin-top:2px;">กดปุ่มหรือแตะลูกบิดเพื่อหมุนสุ่มแคปซูลนะ</div>
+        <div class="collection-card">
+          <div class="collection-head">
+            <span>🧺 คอลเลกชันที่เปิดแล้ว</span>
+            <span class="collection-count" id="gacha-count">0/4</span>
+          </div>
+          <div class="slots" id="gacha-slots"></div>
+          <div class="collection-hint">แตะแคปซูลที่เปิดแล้วเพื่อกลับมาอ่านข้อความหรือดูคูปองได้</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-create" class="view">
+      <div class="create-card">
+        <div class="step-block">
+          <div class="step-title">1. เลือกประเภทตู้</div>
+          <div class="type-grid">
+            <button type="button" class="choice-btn active" id="type-claw" onclick="setCreateType('claw')">🕹️ ตู้คีบ (1–3 ชิ้น)</button>
+            <button type="button" class="choice-btn" id="type-gashapon" onclick="setCreateType('gashapon')">🫧 กาชาปอง (3–5 ชิ้น)</button>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-title">2. ชื่อตู้ / หัวข้อ</div>
+          <input type="text" class="text-input" id="f-title" value="ตู้คีบความทรงจำ" placeholder="เช่น ตู้คีบความทรงจำ" />
+        </div>
+
+        <div class="step-block">
+          <div class="step-title">3. โทนสีตู้</div>
+          <div class="theme-grid" id="theme-grid">
+            <button type="button" class="theme-btn active" data-theme="pink" style="background:var(--pink);" onclick="setTheme('pink')">ชมพูพาสเทล</button>
+            <button type="button" class="theme-btn" data-theme="latte" style="background:var(--latte);" onclick="setTheme('latte')">ครีมลาเต้</button>
+            <button type="button" class="theme-btn" data-theme="matcha" style="background:var(--matcha);" onclick="setTheme('matcha')">มัทฉะ</button>
+            <button type="button" class="theme-btn" data-theme="butter" style="background:var(--butter);" onclick="setTheme('butter')">เหลืองเนย</button>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="items-head">
+            <div class="step-title" id="items-count-label" style="margin:0;">4. รายการของขวัญ (3/3)</div>
+            <button type="button" class="add-item-btn" id="btn-add-item" onclick="addGiftItem()">+ เพิ่มรายการ</button>
+          </div>
+          <div id="f-items"></div>
+        </div>
+
+        <button type="button" class="arcade-btn pink" style="margin-bottom:0;" onclick="makeShareLink()">✨ สร้างลิงก์ส่งต่อ</button>
+
+        <div class="share-box" id="share-box">
+          <input id="share-url" readonly class="text-input" style="margin-bottom:8px;" />
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="arcade-btn butter" style="margin:0; padding:9px;" onclick="copyShare()">คัดลอกลิงก์</button>
+            <button type="button" class="arcade-btn ghost" onclick="previewForm()">ลองเล่น</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="backdrop" id="coupon-backdrop" onclick="closeCoupon()">
+    <div class="coupon-modal" onclick="event.stopPropagation(); skipCouponTypewriter();">
+      <div class="tape"></div>
+
+      <div class="capsule-reveal" id="capsule-reveal">
+        <div class="reveal-ball-stage" id="reveal-ball-stage" onclick="event.stopPropagation(); popCapsuleModal();">
+          <div class="reveal-sparkle" aria-hidden="true">✦</div>
+          <div class="reveal-half left"></div>
+          <div class="reveal-half right"></div>
+          <div class="reveal-core" id="reveal-emoji">🎁</div>
+        </div>
+        <div class="reveal-hint" id="reveal-hint">แตะที่ลูกบอลเพื่อแง้มเปิด ✨</div>
+      </div>
+
+      <div class="coupon-paper" id="coupon-paper">
+        <div class="coupon-circle" id="c-emoji">🎟️</div>
+        <div class="coupon-title" id="c-title">คูปองชานม 1 แก้ว</div>
+        <div class="coupon-body" id="c-msg"></div>
+        <button class="arcade-btn pink" style="margin:0;" onclick="event.stopPropagation(); closeCoupon();">เก็บความทรงจำนี้ไว้ ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
