@@ -1,6 +1,8 @@
 // ============================================================================
-// Constants & State
+// Constants & I18N
 // ============================================================================
+const LANG_STORAGE_KEY = "memory_arcade_lang";
+
 const THEMES = {
   pink: "#F6C5D0",
   latte: "#DFC7B2",
@@ -8,83 +10,267 @@ const THEMES = {
   butter: "#F7E3A1",
 };
 
-const COLOR_OPTIONS = [
-  { key: "pink", label: "ชมพู", hex: "#F6C5D0" },
-  { key: "butter", label: "เหลืองเนย", hex: "#F7E3A1" },
-  { key: "matcha", label: "มัทฉะ", hex: "#CFE3C8" },
-  { key: "latte", label: "ลาเต้", hex: "#DFC7B2" },
-];
-
 const EMOJI_OPTIONS = ["🧸", "💌", "🐰", "🎟️", "🌸", "💖", "🍵", "✨"];
 
-const DEFAULT_ITEMS = [
-  {
-    emoji: "🧸",
-    color: "pink",
-    title: "กอดอุ่นๆ หนึ่งที",
-    msg: "ขอบคุณที่อยู่ข้างๆ กันเสมอนะ วันไหนเหนื่อยๆ แวะมากอดกันได้เลย 🤍",
-  },
-  {
-    emoji: "💌",
-    color: "butter",
-    title: "คูปองตามใจ 1 วัน",
-    msg: "สิทธิ์พิเศษ: เลือกร้านอร่อยที่อยากกินได้ 1 มื้อ เดี๋ยวพาไปเลี้ยงเองนะ!",
-  },
-  {
-    emoji: "🐰",
-    color: "matcha",
-    title: "คนเก่งของเค้า",
-    msg: "ช่วงนี้เก่งมากๆ แล้วนะ อย่ากดดันตัวเองเกินไป พักผ่อนเยอะๆ ด้วยนะเป็นห่วง",
-  },
-];
-
-const PRESETS = {
-  claw: {
-    type: "claw",
-    theme: "pink",
-    title: "ตู้คีบความทรงจำ",
-    items: DEFAULT_ITEMS.map((x) => ({ ...x })),
-  },
-  gashapon: {
-    type: "gashapon",
-    theme: "butter",
-    title: "ตู้กาชาปองโมเมนต์",
-    items: [
-      {
-        emoji: "💖",
-        color: "pink",
-        title: "คิดถึงนะ",
-        msg: "ส่งพลังบวกให้แบบเต็มหลอด อย่าลืมดูแลตัวเองด้วย",
-      },
-      {
-        emoji: "🎟️",
-        color: "butter",
-        title: "คูปองชานม 1 แก้ว",
-        msg: "แคปหน้านี้มาแลกชานมหรือขนมแก้วโปรดได้เลย ฟรี! ไม่มีวันหมดอายุ",
-      },
-      {
-        emoji: "🍵",
-        color: "matcha",
-        title: "มัทฉะซักแก้ว",
-        msg: "วางงานสัก 5 นาที แล้วค่อยกลับมาลุยต่อนะ",
-      },
-      {
-        emoji: "✨",
-        color: "latte",
-        title: "แคปซูลแรร์",
-        msg: "วันนี้โชคดีเป็นพิเศษ ขอให้เจอแต่เรื่องดีๆ",
-      },
+const I18N = {
+  th: {
+    docTitle: "กล่องความทรงจำ — Memory Arcade",
+    brandTitle: "กล่องความทรงจำ",
+    navCreate: "✨ สร้างลิงก์ส่งต่อ",
+    navArcade: "🎀 Memory Arcade",
+    backHome: "← กลับหน้าแรก",
+    heroChip: "✨ ส่งความรู้สึกน่ารักๆ ผ่านลิงก์เดียว",
+    heroDesc: "เลือกเครื่องเล่นที่คุณชอบ ใส่ข้อความ หรือคูปองตามใจ แล้วส่งเป็นลิงก์เซอร์ไพรส์ให้แฟนหรือเพื่อนเปิดลุ้นได้เลย",
+    clawBadge: "1–3 ชิ้น • ตู้คีบสุดน่ารัก",
+    clawPreviewHint: "เลื่อนซ้าย-ขวา แล้วกดคีบ!",
+    clawTitle: "ตู้คีบความทรงจำ",
+    clawDesc: "เหมาะสำหรับส่งเซอร์ไพรส์หรือของขวัญชิ้นพิเศษ ให้คนรับเลื่อนหัวคีบลงไปคีบตุ๊กตาเปิดอ่านข้อความลับ",
+    gachaBadge: "3–5 แคปซูล • สะสมคอลเลกชัน",
+    gachaPreviewHint: "หยอดเหรียญหมุนสุ่มโมเมนต์",
+    gachaTitle: "ตู้กาชาปองโมเมนต์",
+    gachaDesc: "เหมาะสำหรับส่งคูปองตามใจ คำชม หรือกำลังใจหลายๆ ใบ ให้คนรับค่อยๆ หมุนสุ่มและเก็บสะสมในคอลเลกชัน",
+    createLinkBtn: "✨ สร้างลิงก์ส่งต่อ",
+    tryDemoBtn: "ลองเล่นตัวอย่าง →",
+    clawGiftChip: "✨ มีคนส่งตู้คีบมาให้คุณ",
+    gachaGiftChip: "✨ มีคนส่งตู้กาชาปองมาให้คุณ",
+    dropBtn: "กดคีบ!",
+    clawStageEmpty: "ช่องรับของขวัญ",
+    clawLeft: (n) => `เหลือ ${n} ชิ้น`,
+    clawInitStatus: "เลื่อนหัวคีบให้ตรงกับแคปซูล แล้วกด “กดคีบ!” นะ",
+    clawDropping: "กำลังหย่อนหัวคีบ... ลุ้นๆ! 🤞",
+    clawCaught: "คีบติดแล้ว! แตะลูกบอลในช่องรับเพื่อแง้มเปิด ✨",
+    clawMiss: "วืดนิดเดียว! ลองเลื่อนให้ตรงกลางแคปซูลอีกทีนะ",
+    clawDone: "เย้! คีบครบทุกชิ้นแล้ว ขอบคุณที่เล่นนะ 🥰",
+    refillBtn: "↻ เติมของขวัญเล่นอีกรอบ",
+    collectionTitle: "🧺 คอลเลกชันที่เปิดแล้ว",
+    clawCollectionHint: "แตะชิ้นที่เปิดแล้วเพื่อกลับมาอ่านข้อความหรือดูคูปองได้",
+    gachaCollectionHint: "แตะแคปซูลที่เปิดแล้วเพื่อกลับมาอ่านข้อความหรือดูคูปองได้",
+    gachaChuteEmpty: "ช่องรับแคปซูล",
+    spinBtn: "🪙 หยอดเหรียญ & หมุน",
+    gachaInitStatus: "กดปุ่มหรือแตะลูกบิดเพื่อหมุนสุ่มแคปซูลนะ",
+    gachaPopped: "แคปซูลเด้งออกมาแล้ว! แตะที่ลูกบอลเพื่อแง้มเปิด ✨",
+    stepType: "1. เลือกประเภทตู้",
+    typeClaw: "🕹️ ตู้คีบ (1–3 ชิ้น)",
+    typeGacha: "🫧 กาชาปอง (3–5 ชิ้น)",
+    stepTitle: "2. ชื่อตู้ / หัวข้อ",
+    titlePlaceholder: "เช่น ตู้คีบความทรงจำ",
+    stepTheme: "3. โทนสีตู้",
+    themePink: "ชมพูพาสเทล",
+    themeLatte: "ครีมลาเต้",
+    themeMatcha: "มัทฉะ",
+    themeButter: "เหลืองเนย",
+    itemsCount: (cur, max) => `4. รายการของขวัญ (${cur}/${max})`,
+    addItemBtn: "+ เพิ่มรายการ",
+    delBtn: "ลบ",
+    itemTitlePlaceholder: "หัวข้อของขวัญ",
+    itemMsgPlaceholder: "ข้อความที่อยากบอก...",
+    newItemTitle: "ของขวัญชิ้นใหม่",
+    fallbackTitle: "ของขวัญพิเศษ",
+    fallbackClawTitle: "ตู้คีบความทรงจำ",
+    fallbackGachaTitle: "ตู้กาชาปองโมเมนต์",
+    copyBtn: "คัดลอกลิงก์",
+    previewBtn: "ลองเล่น",
+    shareLenWarn: (n) => `ความยาวลิงก์ ${n} ตัวอักษร (ค่อนข้างยาว บางแอปแชทอาจตัดลิงก์)`,
+    shareLenOk: (n) => `ความยาวลิงก์ ${n} ตัวอักษร (พร้อมส่ง)`,
+    slotOpenTitle: (t) => `เปิดดู: ${t}`,
+    slotLockedTitle: "ยังไม่ได้เปิด",
+    mysteryBtn: "🎁 แตะเพื่อแง้มเปิด!",
+    revealHint: "แตะที่ลูกบอลเพื่อแง้มเปิด ✨",
+    revealingHint: "กำลังเลื่อนกระดาษข้อความ... 💌",
+    saveMemoryBtn: "เก็บความทรงจำนี้ไว้ ✨",
+    colors: [
+      { key: "pink", label: "ชมพู", hex: "#F6C5D0" },
+      { key: "butter", label: "เหลืองเนย", hex: "#F7E3A1" },
+      { key: "matcha", label: "มัทฉะ", hex: "#CFE3C8" },
+      { key: "latte", label: "ลาเต้", hex: "#DFC7B2" },
     ],
+    presets: {
+      claw: {
+        type: "claw",
+        theme: "pink",
+        title: "ตู้คีบความทรงจำ",
+        items: [
+          { emoji: "🧸", color: "pink", title: "กอดอุ่นๆ หนึ่งที", msg: "ขอบคุณที่อยู่ข้างๆ กันเสมอนะ วันไหนเหนื่อยๆ แวะมากอดกันได้เลย 🤍" },
+          { emoji: "💌", color: "butter", title: "คูปองตามใจ 1 วัน", msg: "สิทธิ์พิเศษ: เลือกร้านอร่อยที่อยากกินได้ 1 มื้อ เดี๋ยวพาไปเลี้ยงเองนะ!" },
+          { emoji: "🐰", color: "matcha", title: "คนเก่งของเค้า", msg: "ช่วงนี้เก่งมากๆ แล้วนะ อย่ากดดันตัวเองเกินไป พักผ่อนเยอะๆ ด้วยนะเป็นห่วง" },
+        ],
+      },
+      gashapon: {
+        type: "gashapon",
+        theme: "butter",
+        title: "ตู้กาชาปองโมเมนต์",
+        items: [
+          { emoji: "💖", color: "pink", title: "คิดถึงนะ", msg: "ส่งพลังบวกให้แบบเต็มหลอด อย่าลืมดูแลตัวเองด้วย" },
+          { emoji: "🎟️", color: "butter", title: "คูปองชานม 1 แก้ว", msg: "แคปหน้านี้มาแลกชานมหรือขนมแก้วโปรดได้เลย ฟรี! ไม่มีวันหมดอายุ" },
+          { emoji: "🍵", color: "matcha", title: "มัทฉะซักแก้ว", msg: "วางงานสัก 5 นาที แล้วค่อยกลับมาลุยต่อนะ" },
+          { emoji: "✨", color: "latte", title: "แคปซูลแรร์", msg: "วันนี้โชคดีเป็นพิเศษ ขอให้เจอแต่เรื่องดีๆ" },
+        ],
+      },
+    },
+  },
+  en: {
+    docTitle: "Memory Box — Memory Arcade",
+    brandTitle: "Memory Box",
+    navCreate: "✨ Create Share Link",
+    navArcade: "🎀 Memory Arcade",
+    backHome: "← Home",
+    heroChip: "✨ Send sweet moments in one link",
+    heroDesc: "Pick a machine, add notes or coupons, and send a surprise link for your partner or friends to open.",
+    clawBadge: "1–3 items • Cute Claw",
+    clawPreviewHint: "Move left/right, then drop!",
+    clawTitle: "Memory Claw",
+    clawDesc: "Great for a special surprise—steer the claw to grab capsules and unlock hidden notes.",
+    gachaBadge: "3–5 capsules • Collect",
+    gachaPreviewHint: "Insert coin & spin capsules",
+    gachaTitle: "Moment Gashapon",
+    gachaDesc: "Great for coupons, compliments, or encouragement cards to spin and collect.",
+    createLinkBtn: "✨ Create Share Link",
+    tryDemoBtn: "Try demo →",
+    clawGiftChip: "✨ Someone sent you a claw machine",
+    gachaGiftChip: "✨ Someone sent you a gashapon",
+    dropBtn: "DROP!",
+    clawStageEmpty: "Prize chute",
+    clawLeft: (n) => `${n} left`,
+    clawInitStatus: "Align the claw with a capsule, then press DROP!",
+    clawDropping: "Dropping the claw... fingers crossed! 🤞",
+    clawCaught: "Caught it! Tap the prize in the chute to peek ✨",
+    clawMiss: "So close! Try centering on a capsule again.",
+    clawDone: "Yay! You caught them all. Thanks for playing 🥰",
+    refillBtn: "↻ Refill & play again",
+    collectionTitle: "🧺 Unlocked Collection",
+    clawCollectionHint: "Tap an unlocked item to reread its note or coupon.",
+    gachaCollectionHint: "Tap an unlocked capsule to reread its note or coupon.",
+    gachaChuteEmpty: "Capsule chute",
+    spinBtn: "🪙 Insert Coin & Spin",
+    gachaInitStatus: "Press the button or tap the knob to spin a capsule.",
+    gachaPopped: "A capsule popped out! Tap it to peek ✨",
+    stepType: "1. Machine Type",
+    typeClaw: "🕹️ Claw (1–3 items)",
+    typeGacha: "🫧 Gashapon (3–5 items)",
+    stepTitle: "2. Machine Title",
+    titlePlaceholder: "e.g. Memory Claw",
+    stepTheme: "3. Cabinet Theme",
+    themePink: "Pastel Pink",
+    themeLatte: "Cream Latte",
+    themeMatcha: "Matcha",
+    themeButter: "Butter Yellow",
+    itemsCount: (cur, max) => `4. Gifts (${cur}/${max})`,
+    addItemBtn: "+ Add item",
+    delBtn: "Remove",
+    itemTitlePlaceholder: "Gift title",
+    itemMsgPlaceholder: "Write a sweet note...",
+    newItemTitle: "New gift",
+    fallbackTitle: "Special gift",
+    fallbackClawTitle: "Memory Claw",
+    fallbackGachaTitle: "Moment Gashapon",
+    copyBtn: "Copy link",
+    previewBtn: "Preview",
+    shareLenWarn: (n) => `Link length: ${n} chars (long—some chat apps may truncate it)`,
+    shareLenOk: (n) => `Link length: ${n} chars (ready to share)`,
+    slotOpenTitle: (t) => `Open: ${t}`,
+    slotLockedTitle: "Not unlocked yet",
+    mysteryBtn: "🎁 Tap to peek!",
+    revealHint: "Tap the capsule to crack it open ✨",
+    revealingHint: "Unrolling your note... 💌",
+    saveMemoryBtn: "Keep this memory ✨",
+    colors: [
+      { key: "pink", label: "Pink", hex: "#F6C5D0" },
+      { key: "butter", label: "Butter", hex: "#F7E3A1" },
+      { key: "matcha", label: "Matcha", hex: "#CFE3C8" },
+      { key: "latte", label: "Latte", hex: "#DFC7B2" },
+    ],
+    presets: {
+      claw: {
+        type: "claw",
+        theme: "pink",
+        title: "Memory Claw",
+        items: [
+          { emoji: "🧸", color: "pink", title: "Warm Hug", msg: "Thanks for always being there. Come over for a hug whenever you're tired 🤍" },
+          { emoji: "💌", color: "butter", title: "1-Day Treat Coupon", msg: "VIP perk: pick any tasty meal you want and it's on me!" },
+          { emoji: "🐰", color: "matcha", title: "My Superstar", msg: "You've been doing so well lately. Don't push too hard and get some rest." },
+        ],
+      },
+      gashapon: {
+        type: "gashapon",
+        theme: "butter",
+        title: "Moment Gashapon",
+        items: [
+          { emoji: "💖", color: "pink", title: "Missing You", msg: "Sending full-bar good vibes. Please take care of yourself!" },
+          { emoji: "🎟️", color: "butter", title: "1 Milk Tea Coupon", msg: "Screenshot this to redeem your favorite drink or dessert. Free, no expiry!" },
+          { emoji: "🍵", color: "matcha", title: "Matcha Break", msg: "Step away from work for 5 minutes, then come back fresh." },
+          { emoji: "✨", color: "latte", title: "Rare Capsule", msg: "Extra lucky day—hope something wonderful finds you." },
+        ],
+      },
+    },
   },
 };
 
+function getInitialLang() {
+  try {
+    const saved = localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved === "th" || saved === "en") return saved;
+  } catch (_) {}
+  return navigator.language?.toLowerCase().startsWith("en") ? "en" : "th";
+}
+
+let currentLang = getInitialLang();
+let currentViewName = "home";
+
+function t() {
+  return I18N[currentLang] || I18N.th;
+}
+
+function getPreset(type) {
+  const src = t().presets[type] || I18N.th.presets[type];
+  return JSON.parse(JSON.stringify(src));
+}
+
+function applyLangToDom() {
+  const dict = t();
+  document.documentElement.lang = currentLang;
+  document.title = dict.docTitle;
+  document.getElementById("lang-toggle").textContent = currentLang === "th" ? "EN" : "TH";
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (typeof dict[key] === "string") el.textContent = dict[key];
+  });
+
+  document.getElementById("f-title").placeholder = dict.titlePlaceholder;
+  document.getElementById("subnav-caption").textContent =
+    currentViewName === "create" ? dict.navCreate : dict.navArcade;
+
+  if (activeData) {
+    renderCollectionSlots("claw-slots", "claw-count", caughtSet);
+    renderCollectionSlots("gacha-slots", "gacha-count", foundSet);
+    updateClawCounter();
+  }
+
+  if (currentViewName === "create") {
+    syncItemsFromDom();
+    syncCreateControls();
+    renderGiftCards();
+  }
+}
+
+function toggleLang() {
+  currentLang = currentLang === "th" ? "en" : "th";
+  try {
+    localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+  } catch (_) {}
+  applyLangToDom();
+}
+
+// ============================================================================
+// State
+// ============================================================================
 let soundOn = true;
 let audioCtx = null;
 let activeData = null;
 
 let createType = "claw";
 let createTheme = "pink";
-let createItems = DEFAULT_ITEMS.map((x) => ({ ...x }));
+let createItems = getPreset("claw").items;
 
 let clawX = 0.5;
 let moveDir = 0;
@@ -144,12 +330,13 @@ function applyCabinetTheme(themeKey) {
 }
 
 function showView(name) {
+  currentViewName = name;
   document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
   document.getElementById("view-" + name).classList.add("active");
   const subnav = document.getElementById("subnav");
   subnav.style.display = name === "home" ? "none" : "flex";
   document.getElementById("subnav-caption").textContent =
-    name === "create" ? "✨ สร้างลิงก์ส่งต่อ" : "🎀 Memory Arcade";
+    name === "create" ? t().navCreate : t().navArcade;
 }
 
 function startMachine(data) {
@@ -176,11 +363,11 @@ function getLimits() {
 }
 
 function openCreate(presetType = "claw") {
+  const preset = getPreset(presetType);
   createType = presetType;
   createTheme = presetType === "claw" ? "pink" : "butter";
-  document.getElementById("f-title").value =
-    presetType === "claw" ? "ตู้คีบความทรงจำ" : "ตู้กาชาปองโมเมนต์";
-  createItems = JSON.parse(JSON.stringify(PRESETS[presetType].items));
+  document.getElementById("f-title").value = preset.title;
+  createItems = preset.items;
   syncCreateControls();
   renderGiftCards();
   document.getElementById("share-box").style.display = "none";
@@ -192,12 +379,7 @@ function setCreateType(type) {
   createType = type;
   const { min, max } = getLimits();
   while (createItems.length < min) {
-    createItems.push({
-      emoji: "🌸",
-      color: "latte",
-      title: "คนเก่งของเค้า",
-      msg: "ส่งกำลังใจให้เสมอนะ",
-    });
+    createItems.push({ emoji: "🌸", color: "latte", title: t().newItemTitle, msg: "" });
   }
   if (createItems.length > max) createItems = createItems.slice(0, max);
   syncCreateControls();
@@ -215,7 +397,7 @@ function syncCreateControls() {
   applyCabinetTheme(createTheme);
   const { max } = getLimits();
   document.getElementById("items-count-label").textContent =
-    `4. รายการของขวัญ (${createItems.length}/${max})`;
+    t().itemsCount(createItems.length, max);
   document.getElementById("btn-add-item").disabled = createItems.length >= max;
 }
 
@@ -231,6 +413,7 @@ function syncItemsFromDom() {
 }
 
 function renderGiftCards() {
+  const dict = t();
   const wrap = document.getElementById("f-items");
   const { min, max } = getLimits();
   wrap.innerHTML = "";
@@ -240,7 +423,7 @@ function renderGiftCards() {
     const emojiOpts = EMOJI_OPTIONS.map(
       (e) => `<option value="${e}" ${item.emoji === e ? "selected" : ""}>${e}</option>`,
     ).join("");
-    const colorOpts = COLOR_OPTIONS.map(
+    const colorOpts = dict.colors.map(
       (c) => `<option value="${c.key}" ${item.color === c.key ? "selected" : ""}>${c.label}</option>`,
     ).join("");
     div.innerHTML = `
@@ -249,15 +432,15 @@ function renderGiftCards() {
           <select class="mini-select g-emoji" style="width:74px;">${emojiOpts}</select>
           <select class="mini-select g-color" style="max-width:132px;">${colorOpts}</select>
         </div>
-        ${createItems.length > min ? `<button type="button" class="del-btn" onclick="removeGiftItem(${idx})">ลบ</button>` : ""}
+        ${createItems.length > min ? `<button type="button" class="del-btn" onclick="removeGiftItem(${idx})">${dict.delBtn}</button>` : ""}
       </div>
-      <input type="text" class="text-input g-title" value="${escapeAttr(item.title)}" placeholder="หัวข้อของขวัญ" />
-      <textarea class="textarea-input g-msg" rows="2" placeholder="ข้อความที่อยากบอก...">${escapeText(item.msg)}</textarea>
+      <input type="text" class="text-input g-title" value="${escapeAttr(item.title)}" placeholder="${escapeAttr(dict.itemTitlePlaceholder)}" />
+      <textarea class="textarea-input g-msg" rows="2" placeholder="${escapeAttr(dict.itemMsgPlaceholder)}">${escapeText(item.msg)}</textarea>
     `;
     wrap.appendChild(div);
   });
   document.getElementById("items-count-label").textContent =
-    `4. รายการของขวัญ (${createItems.length}/${max})`;
+    dict.itemsCount(createItems.length, max);
   document.getElementById("btn-add-item").disabled = createItems.length >= max;
 }
 
@@ -265,7 +448,7 @@ function addGiftItem() {
   syncItemsFromDom();
   const { max } = getLimits();
   if (createItems.length >= max) return;
-  createItems.push({ emoji: "🌸", color: "latte", title: "ของขวัญชิ้นใหม่", msg: "" });
+  createItems.push({ emoji: "🌸", color: "latte", title: t().newItemTitle, msg: "" });
   renderGiftCards();
 }
 
@@ -287,9 +470,10 @@ function escapeText(s) {
 
 function collectCreateData() {
   syncItemsFromDom();
+  const dict = t();
   const title =
     document.getElementById("f-title").value.trim() ||
-    (createType === "claw" ? "ตู้คีบความทรงจำ" : "ตู้กาชาปองโมเมนต์");
+    (createType === "claw" ? dict.fallbackClawTitle : dict.fallbackGachaTitle);
   return {
     type: createType,
     theme: createTheme,
@@ -298,7 +482,7 @@ function collectCreateData() {
       emoji: it.emoji,
       color: it.color,
       bg: THEMES[it.color] || THEMES.pink,
-      title: it.title.trim() || "ของขวัญพิเศษ",
+      title: it.title.trim() || dict.fallbackTitle,
       msg: it.msg.trim(),
     })),
   };
@@ -334,18 +518,19 @@ function compactPayload(data) {
 }
 
 function expandPayload(raw) {
+  const dict = t();
   if (raw && Array.isArray(raw.i)) {
     const type = raw.t === "g" ? "gashapon" : "claw";
     const theme = raw.th || "pink";
     return {
       type,
       theme,
-      title: raw.n || (type === "claw" ? "ตู้คีบความทรงจำ" : "ตู้กาชาปองโมเมนต์"),
+      title: raw.n || (type === "claw" ? dict.fallbackClawTitle : dict.fallbackGachaTitle),
       items: raw.i.map((it) => ({
         emoji: it.e || "🎁",
         color: it.c || "pink",
         bg: THEMES[it.c] || THEMES.pink,
-        title: it.n || "ของขวัญพิเศษ",
+        title: it.n || dict.fallbackTitle,
         msg: it.m || "",
       })),
     };
@@ -417,10 +602,8 @@ async function makeShareLink() {
     input.insertAdjacentElement("afterend", note);
   }
 
-  note.textContent =
-    url.length > 2000
-      ? `ความยาวลิงก์ ${url.length} ตัวอักษร (ค่อนข้างยาว บางแอปแชทอาจตัดลิงก์)`
-      : `ความยาวลิงก์ ${url.length} ตัวอักษร (พร้อมส่ง)`;
+  const dict = t();
+  note.textContent = url.length > 2000 ? dict.shareLenWarn(url.length) : dict.shareLenOk(url.length);
 }
 
 function copyShare() {
@@ -437,6 +620,7 @@ function previewForm() {
 // Collection Slots & Prize Stage
 // ============================================================================
 function renderCollectionSlots(containerId, countId, unlockedSet) {
+  const dict = t();
   const total = activeData.items.length;
   document.getElementById(countId).textContent = `${unlockedSet.size}/${total}`;
   const wrap = document.getElementById(containerId);
@@ -449,14 +633,14 @@ function renderCollectionSlots(containerId, countId, unlockedSet) {
     s.textContent = isFound ? item.emoji || "🎁" : "?";
     if (isFound) {
       s.style.background = THEMES[item.color] || item.bg || "var(--butter)";
-      s.title = `เปิดดู: ${item.title || "ของขวัญพิเศษ"}`;
+      s.title = dict.slotOpenTitle(item.title || dict.fallbackTitle);
       s.onclick = () => {
         tone(620, 0.06);
         openCoupon(item, { skipReveal: true });
       };
     } else {
       s.disabled = true;
-      s.title = "ยังไม่ได้เปิด";
+      s.title = dict.slotLockedTitle;
     }
     wrap.appendChild(s);
   });
@@ -469,7 +653,7 @@ function setPrizeStageMystery(stageEl, btnClass, item) {
   btn.type = "button";
   btn.className = btnClass;
   btn.style.background = THEMES[item.color] || item.bg || "#F6C5D0";
-  btn.textContent = "🎁 แตะเพื่อแง้มเปิด!";
+  btn.textContent = t().mysteryBtn;
   btn.onclick = () => {
     tone(660, 0.08);
     pendingPrizeStage = { stageEl, btnClass, item };
@@ -480,12 +664,13 @@ function setPrizeStageMystery(stageEl, btnClass, item) {
 
 function revealPrizeStage(stageEl, btnClass, item) {
   if (!stageEl || !item) return;
+  const dict = t();
   stageEl.innerHTML = "";
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = btnClass;
   btn.style.background = THEMES[item.color] || item.bg || "#F6C5D0";
-  btn.textContent = `${item.emoji || "🎁"} ${item.title || "ของขวัญพิเศษ"}`;
+  btn.textContent = `${item.emoji || "🎁"} ${item.title || dict.fallbackTitle}`;
   btn.onclick = () => {
     tone(660, 0.08);
     openCoupon(item, { skipReveal: true });
@@ -497,8 +682,9 @@ function revealPrizeStage(stageEl, btnClass, item) {
 // Claw Machine
 // ============================================================================
 function initClaw() {
+  const dict = t();
   document.getElementById("claw-heading").textContent =
-    activeData.title || "ตู้คีบความทรงจำ";
+    activeData.title || dict.fallbackClawTitle;
   caughtSet.clear();
   clawBusy = false;
   clawX = 0.5;
@@ -510,11 +696,12 @@ function initClaw() {
   }
 
   const stage = document.getElementById("claw-prize-stage");
-  if (stage) stage.innerHTML = '<span class="claw-stage-empty">ช่องรับของขวัญ</span>';
+  if (stage) {
+    stage.innerHTML = `<span class="claw-stage-empty">${dict.clawStageEmpty}</span>`;
+  }
 
   document.getElementById("claw-rope").style.height = "22px";
-  document.getElementById("claw-status").textContent =
-    "เลื่อนหัวคีบให้ตรงกับแคปซูล แล้วกด “กดคีบ!” นะ";
+  document.getElementById("claw-status").textContent = dict.clawInitStatus;
   document.getElementById("claw-refill").style.display = "none";
 
   const container = document.getElementById("claw-tokens");
@@ -631,10 +818,11 @@ function dropClaw() {
   stopMove();
   clawBusy = true;
 
+  const dict = t();
   const carriage = document.getElementById("claw-carriage");
   const rope = document.getElementById("claw-rope");
   const status = document.getElementById("claw-status");
-  status.textContent = "กำลังหย่อนหัวคีบ... ลุ้นๆ! 🤞";
+  status.textContent = dict.clawDropping;
 
   carriage.classList.add("dropping");
   tone(300, 0.12);
@@ -683,7 +871,7 @@ function dropClaw() {
         const stage = document.getElementById("claw-prize-stage");
         setPrizeStageMystery(stage, "claw-prize-ball", item);
         pendingPrizeStage = { stageEl: stage, btnClass: "claw-prize-ball", item };
-        status.textContent = "คีบติดแล้ว! แตะลูกบอลในช่องรับเพื่อแง้มเปิด ✨";
+        status.textContent = dict.clawCaught;
 
         clearTimeout(pendingModalTimer);
         pendingModalTimer = setTimeout(() => {
@@ -695,7 +883,7 @@ function dropClaw() {
           clawBusy = false;
         }, 520);
       } else {
-        status.textContent = "วืดนิดเดียว! ลองเลื่อนให้ตรงกลางแคปซูลอีกทีนะ";
+        status.textContent = dict.clawMiss;
         clawBusy = false;
       }
     }, 1300);
@@ -703,11 +891,11 @@ function dropClaw() {
 }
 
 function updateClawCounter() {
+  const dict = t();
   const rem = activeData.items.length - caughtSet.size;
-  document.getElementById("claw-left").textContent = `เหลือ ${rem} ชิ้น`;
+  document.getElementById("claw-left").textContent = dict.clawLeft(rem);
   if (rem === 0) {
-    document.getElementById("claw-status").textContent =
-      "เย้! คีบครบทุกชิ้นแล้ว ขอบคุณที่เล่นนะ 🥰";
+    document.getElementById("claw-status").textContent = dict.clawDone;
     document.getElementById("claw-refill").style.display = "block";
   }
 }
@@ -716,14 +904,14 @@ function updateClawCounter() {
 // Gashapon Machine
 // ============================================================================
 function initGacha() {
+  const dict = t();
   document.getElementById("gacha-heading").textContent =
-    activeData.title || "ตู้กาชาปองโมเมนต์";
+    activeData.title || dict.fallbackGachaTitle;
   foundSet.clear();
   gachaBusy = false;
   pendingPrizeStage = null;
-  document.getElementById("gacha-chute").textContent = "ช่องรับแคปซูล";
-  document.getElementById("gacha-status").textContent =
-    "กดปุ่มหรือแตะลูกบิดเพื่อหมุนสุ่มแคปซูลนะ";
+  document.getElementById("gacha-chute").textContent = dict.gachaChuteEmpty;
+  document.getElementById("gacha-status").textContent = dict.gachaInitStatus;
 
   const globe = document.getElementById("gacha-globe");
   globe.innerHTML = "";
@@ -776,8 +964,7 @@ function spinGacha() {
     setPrizeStageMystery(chute, "chute-ball", item);
     pendingPrizeStage = { stageEl: chute, btnClass: "chute-ball", item };
 
-    document.getElementById("gacha-status").textContent =
-      "แคปซูลเด้งออกมาแล้ว! แตะที่ลูกบอลเพื่อแง้มเปิด ✨";
+    document.getElementById("gacha-status").textContent = t().gachaPopped;
     tone(780, 0.18);
 
     clearTimeout(pendingModalTimer);
@@ -802,11 +989,12 @@ function clearCouponAnimations() {
 }
 
 function revealCouponInstant(item) {
+  const dict = t();
   const titleEl = document.getElementById("c-title");
   const bodyEl = document.getElementById("c-msg");
   const modal = document.querySelector(".coupon-modal");
 
-  titleEl.textContent = item?.title || "ของขวัญพิเศษ";
+  titleEl.textContent = item?.title || dict.fallbackTitle;
   titleEl.classList.remove("typing");
 
   bodyEl.textContent = item?.msg || "";
@@ -819,11 +1007,12 @@ function revealCouponInstant(item) {
 }
 
 function startCouponTypewriter(item) {
+  const dict = t();
   const titleEl = document.getElementById("c-title");
   const bodyEl = document.getElementById("c-msg");
   const modal = document.querySelector(".coupon-modal");
 
-  const fullTitle = item?.title || "ของขวัญพิเศษ";
+  const fullTitle = item?.title || dict.fallbackTitle;
   const fullMsg = item?.msg || "";
 
   clearTimeout(typewriterTimer);
@@ -879,6 +1068,7 @@ function openCoupon(item, { skipReveal = false, fromStage = false } = {}) {
   if (!fromStage) pendingPrizeStage = null;
   activeCouponItem = item;
 
+  const dict = t();
   const modal = document.querySelector(".coupon-modal");
   const stage = document.getElementById("reveal-ball-stage");
   const hint = document.getElementById("reveal-hint");
@@ -886,14 +1076,14 @@ function openCoupon(item, { skipReveal = false, fromStage = false } = {}) {
   const ballColor = THEMES[item.color] || item.bg || "#F6C5D0";
 
   document.getElementById("c-emoji").textContent = item.emoji || "🎟️";
-  document.getElementById("c-title").textContent = item.title || "ของขวัญพิเศษ";
+  document.getElementById("c-title").textContent = item.title || dict.fallbackTitle;
   bodyEl.textContent = item.msg || "";
 
   if (modal && stage && hint) {
     document.getElementById("reveal-emoji").textContent = item.emoji || "🎁";
     stage.style.setProperty("--reveal-color", ballColor);
     stage.classList.remove("popped");
-    hint.textContent = "แตะที่ลูกบอลเพื่อแง้มเปิด ✨";
+    hint.textContent = dict.revealHint;
 
     modal.classList.remove("revealing", "opened", "typing-active");
     if (skipReveal) {
@@ -928,7 +1118,7 @@ function popCapsuleModal() {
   const hint = document.getElementById("reveal-hint");
 
   stage.classList.add("popped");
-  hint.textContent = "กำลังเลื่อนกระดาษข้อความ... 💌";
+  hint.textContent = t().revealingHint;
   tone(880, 0.09);
 
   pendingModalTimer = setTimeout(() => {
@@ -965,6 +1155,7 @@ function closeCoupon() {
 // Bootstrap
 // ============================================================================
 window.addEventListener("DOMContentLoaded", async () => {
+  applyLangToDom();
   if (!location.hash.startsWith("#m=") && !location.hash.startsWith("#z=")) return;
   try {
     const decoded = await decodeShareHash(location.hash);
